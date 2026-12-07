@@ -12,7 +12,13 @@
 <script>
 const $=id=>document.getElementById(id),v=$('viewer'),status=$('status'),detail=$('detail'),spin=$('spin'),pin=$('pin');let loaded=false,placing=false,down=null,selected='';
 const topics={esofagus:{title:'Esofagus',text:'Salur otot yang membawa makanan dari mulut melalui faring ke perut dengan gerakan peristalsis.'},perut:{title:'Perut',text:'Menyimpan dan mencampurkan makanan dengan asid serta enzim. Sleeve gastrectomy membuang sebahagian besar perut untuk membentuk perut lebih kecil.'},duodenum:{title:'Duodenum',text:'Bahagian awal usus kecil yang menerima kandungan dari perut serta rembesan hempedu dan pankreas. Dalam pintasan gastrik Roux-en-Y, makanan dialihkan daripada laluan duodenum.'}};
-const key='bariatric360-anatomy-v2';let points={};try{points=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){};
+const defaultPoints={
+  esofagus:{position:'-0.6121584764979219m 2.0170208385207795m -0.826939805625206m',normal:'-0.3991067232370997 0.2565513887001741 0.8802813234545859'},
+  perut:{position:'0.6567839784953597m 0.6402907769820549m 0.7074639653961583m',normal:'-0.20521500823094305 0.6035939285430691 0.7704292114287454'},
+  duodenum:{position:'-1.7624011023184007m -1.4254410849434924m 0.10927838461439521m',normal:'-0.9001565389036562 0.19201534369224793 0.39095819885985056'}
+};
+const key='bariatric360-anatomy-v2';let points=structuredClone ? structuredClone(defaultPoints) : JSON.parse(JSON.stringify(defaultPoints));
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}')||{}; points={...points,...saved};}catch(e){};
 function msg(t,err=false){status.textContent=t;status.classList.toggle('error',err)}
 function rotate(on){v.autoRotate=on;spin.textContent=on?'Henti putaran':'Putar automatik';spin.setAttribute('aria-pressed',String(on))}
 function show(k){selected=k;rotate(false);const t=topics[k];$('floatTitle').textContent=t.title;$('floatText').textContent=t.text;$('float').hidden=false;detail.textContent=t.title+' — '+t.text;v.querySelectorAll('.dot').forEach(b=>b.classList.toggle('active',b.dataset.topic===k));$('topics').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===k)));msg('Maklumat '+t.title+' dipaparkan.');}
