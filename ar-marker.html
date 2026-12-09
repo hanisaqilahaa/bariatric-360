@@ -139,8 +139,6 @@ function renderFatwaPanel(topic){
  $('fatwaReadTitle').textContent=topic.label;
  $('fatwaReadSub').textContent=topic.question||'Maklumat ringkas dan mudah dibaca.';
  content.replaceChildren();
- const badge=arEl('div','Paparan statik · lebih mudah dibaca','frBadge');
- content.append(badge);
  topic.pages.forEach((page,i)=>{
   const block=arEl('section','', 'frBlock');
   const h=arEl('h4',page.title);block.append(h);
